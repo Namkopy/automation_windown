@@ -22,3 +22,4 @@ publish:
   - provider: github
     owner: Namkopy
     repo: automation_windown
+    releaseType: release
