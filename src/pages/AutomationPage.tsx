@@ -16,11 +16,7 @@ export const AutomationPage: React.FC = () => {
     setBusyAction('start');
     setFeedback(null);
     try {
-      const job = await csxApiService.startAutomation();
-      setFeedback({
-        type: 'success',
-        message: `Started automation job ${job.id}. Click Refresh Progress to update saved backend progress.`,
-      });
+      await csxApiService.startAutomation();
       await refreshAll();
     } catch (err) {
       setFeedback({ type: 'error', message: extractApiErrorMessage(err) });
@@ -50,11 +46,7 @@ export const AutomationPage: React.FC = () => {
     setBusyAction('retry');
     setFeedback(null);
     try {
-      const job = await csxApiService.retryAutomation(lastJobId);
-      setFeedback({
-        type: 'success',
-        message: `Started retry job ${job.id}. Click Refresh Progress to check updated status.`,
-      });
+      await csxApiService.retryAutomation(lastJobId);
       await refreshAll();
     } catch (err) {
       setFeedback({ type: 'error', message: extractApiErrorMessage(err) });
