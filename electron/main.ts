@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain, shell } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain, shell } from 'electron';
 import { autoUpdater } from 'electron-updater';
 import * as fs from 'fs';
 import * as path from 'path';
@@ -77,6 +77,24 @@ function setupAutoUpdater(): void {
       percent: 100,
       message: `Update v${info.version} is ready to install.`,
     });
+
+    if (mainWindowRef && !mainWindowRef.isDestroyed()) {
+      void dialog
+        .showMessageBox(mainWindowRef, {
+          type: 'info',
+          title: 'Update Ready',
+          message: `CSX Monitoring Desktop v${info.version} has been downloaded.`,
+          detail: 'Restart the application now to install the update?',
+          buttons: ['Restart Now', 'Later'],
+          defaultId: 0,
+          cancelId: 1,
+        })
+        .then((result) => {
+          if (result.response === 0) {
+            autoUpdater.quitAndInstall();
+          }
+        });
+    }
   });
 
   autoUpdater.on('error', (err) => {
