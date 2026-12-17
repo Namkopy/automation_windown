@@ -10,7 +10,6 @@ const NAV_ITEMS = [
   { to: '/automation', label: 'Automation' },
   { to: '/documents', label: 'Documents' },
   { to: '/history', label: 'Execution History' },
-  { to: '/logs', label: 'Logs' },
   { to: '/settings', label: 'Settings' },
 ];
 
